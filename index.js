@@ -1,20 +1,8 @@
-const express = require('express');
-const bodyParser = require('body-parser');
-const mahasiswaController = require('./controllers/mahasiswaController');
-
-const app = express();
-const PORT = 3000;
-
-app.use(bodyParser.json());
-
-// Endpoint untuk mahasiswa
-
-app.use('/mahasiswa', mahasiswaController);
-
-// Jalankan server
-
-app.listen(PORT, () => {
-
-console.log('Server is running on http://localhost:${PORT}'); 
-
-});
+app.use((req, res, next) => {
+    const now = new Date();
+    const hour = now.getHours();
+    if (hour < 8 || hour >= 18) {
+      return res.status(403).json({ error: 'API hanya dapat diakses antara jam 08.00 - 18.00' });
+    }
+    next();
+  }); 
